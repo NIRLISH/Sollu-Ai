@@ -14,5 +14,5 @@ small{display:block;text-align:center;padding:6px;color:#776}
 const chat=document.getElementById('chat'),f=document.getElementById('f'),i=document.getElementById('i');
 function add(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
 f.onsubmit=e=>{e.preventDefault();const q=i.value.trim();if(!q)return;add(q,'me');i.value='';
-fetch('WORKER_URL/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q})}).then(r=>r.json()).then(d=>add(d.reply||'Error, try again','bot')).catch(()=>add('Connection error','bot'))};
+fetch('https://spring-limit-f42c.nr66j7m8nm.workers.dev/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q})}).then(r=>r.json()).then(d=>add(d.reply||'Error, try again','bot')).catch(()=>add('Connection error','bot'))};
 </script></body></html>
