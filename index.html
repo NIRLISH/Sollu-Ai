@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sollu AI - Chat</title><style>
+*{box-sizing:border-box;font-family:system-ui}body{margin:0;background:#f4f0ff;color:#241b3a}
+header{background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;padding:18px;font-weight:800;font-size:22px}
+#chat{height:calc(100vh - 150px);overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:82%;padding:12px 14px;border-radius:18px;line-height:1.45}
+.bot{background:#fff;align-self:flex-start}.me{background:#7c3aed;color:#fff;align-self:flex-end}
+form{display:flex;gap:8px;padding:12px;background:#fff}input{flex:1;padding:14px;border:1px solid #ddd;border-radius:999px;font-size:16px}
+button{border:0;border-radius:999px;padding:0 20px;background:#ec4899;color:#fff;font-weight:800}
+small{display:block;text-align:center;padding:6px;color:#776}
+</style></head><body><header>✨ Sollu AI</header><div id="chat"><div class="msg bot">Vanakkam Jeba! Naan unga AI assistant. Enna help venum?</div></div>
+<form id="f"><input id="i" placeholder="Message type pannunga..." autocomplete="off"><button>Send</button></form><small>Sollu AI — Gemini connected</small>
+<script>
+const chat=document.getElementById('chat'),f=document.getElementById('f'),i=document.getElementById('i');
+function add(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+f.onsubmit=e=>{e.preventDefault();const q=i.value.trim();if(!q)return;add(q,'me');i.value='';
+fetch('WORKER_URL/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q})}).then(r=>r.json()).then(d=>add(d.reply||'Error, try again','bot')).catch(()=>add('Connection error','bot'))};
+</script></body></html>
