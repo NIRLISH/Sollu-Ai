@@ -1,18 +1,36 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sollu AI - Chat</title><style>
-*{box-sizing:border-box;font-family:system-ui}body{margin:0;background:#f4f0ff;color:#241b3a}
-header{background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;padding:18px;font-weight:800;font-size:22px}
-#chat{height:calc(100vh - 150px);overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:82%;padding:12px 14px;border-radius:18px;line-height:1.45}
-.bot{background:#fff;align-self:flex-start}.me{background:#7c3aed;color:#fff;align-self:flex-end}
-form{display:flex;gap:8px;padding:12px;background:#fff}input{flex:1;padding:14px;border:1px solid #ddd;border-radius:999px;font-size:16px}
-button{border:0;border-radius:999px;padding:0 20px;background:#ec4899;color:#fff;font-weight:800}
-small{display:block;text-align:center;padding:6px;color:#776}
-</style></head><body><header>✨ Sollu AI</header><div id="chat"><div class="msg bot">Vanakkam Jeba! Naan unga AI assistant. Enna help venum?</div></div>
-<form id="f"><input id="i" placeholder="Message type pannunga..." autocomplete="off"><button>Send</button></form><small>Sollu AI — Gemini connected</small>
+<title>Sollu AI - Chat</title><meta name="description" content="Sollu AI - Tamil, Tanglish, English AI chat">
+<style>
+*{box-sizing:border-box;font-family:system-ui,-apple-system}body{margin:0;background:linear-gradient(160deg,#1e1033,#3b0764 55%,#831843);color:#fff;min-height:100dvh;display:flex;flex-direction:column}
+header{padding:20px 18px 10px;text-align:center}h1{margin:0;font-size:34px;letter-spacing:.5px;background:linear-gradient(90deg,#c4b5fd,#f9a8d4,#fde68a);-webkit-background-clip:text;color:transparent}
+header p{margin:6px 0 0;color:#ddd6fe;font-size:14px}
+#chat{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px;max-width:760px;width:100%;margin:0 auto}
+.msg{max-width:84%;padding:13px 15px;border-radius:20px;line-height:1.5;white-space:pre-wrap;box-shadow:0 8px 24px #0004}
+.bot{background:#ffffff18;backdrop-filter:blur(8px);align-self:flex-start;border-bottom-left-radius:6px}
+.me{background:linear-gradient(135deg,#7c3aed,#ec4899);align-self:flex-end;border-bottom-right-radius:6px}
+#chips{display:flex;gap:8px;overflow:auto;padding:4px 16px 10px;max-width:760px;width:100%;margin:0 auto}
+.chip{white-space:nowrap;border:1px solid #ffffff44;background:#ffffff14;color:#fff;border-radius:999px;padding:9px 14px}
+form{display:flex;gap:9px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));max-width:760px;width:100%;margin:0 auto}
+input{flex:1;padding:15px 17px;border:1px solid #ffffff33;border-radius:999px;font-size:16px;background:#ffffff16;color:#fff;outline:none}
+input::placeholder{color:#ddd6fe}button.send{border:0;width:54px;border-radius:50%;background:linear-gradient(135deg,#ec4899,#f59e0b);color:#fff;font-size:22px;font-weight:800}
+small{text-align:center;color:#c4b5fd;padding:0 0 8px;font-size:12px}
+.typing{opacity:.8}.typing:after{content:' ●●●';animation:b 1s infinite}@keyframes b{50%{opacity:.2}}
+</style></head><body>
+<header><h1>✨ Sollu AI</h1><p>Tamil • Tanglish • English — ketta sollum!</p></header>
+<div id="chat"><div class="msg bot">Vanakkam! Naan Sollu AI 😊 Enna help venum?</div></div>
+<div id="chips">
+<button class="chip">Oru joke sollu 😂</button><button class="chip">Motivation sollu 💪</button>
+<button class="chip">Business idea sollu 💡</button><button class="chip">English kathukodu 📚</button>
+</div>
+<form id="f"><input id="i" placeholder="Message type pannunga..." autocomplete="off"><button class="send">➤</button></form>
+<small>Made by Jeba • Powered by Gemini</small>
 <script>
 const chat=document.getElementById('chat'),f=document.getElementById('f'),i=document.getElementById('i');
-function add(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
-f.onsubmit=e=>{e.preventDefault();const q=i.value.trim();if(!q)return;add(q,'me');i.value='';
-fetch('https://spring-limit-f42c.nr66j7m8nm.workers.dev/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q})}).then(r=>r.json()).then(d=>add(d.reply||'Error, try again','bot')).catch(()=>add('Connection error','bot'))};
+function add(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+async function send(q){add(q,'me');const t=add('Sollu AI yosikkudhu','bot typing');
+try{const r=await fetch('https://spring-limit-f42c.nr66j7m8nm.workers.dev/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q})});
+const d=await r.json();t.className='msg bot';t.textContent=d.reply||'Error, try again'}catch(e){t.className='msg bot';t.textContent='Connection error, try again'}
+chat.scrollTop=chat.scrollHeight}
+f.onsubmit=e=>{e.preventDefault();const q=i.value.trim();if(!q)return;i.value='';send(q)};
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>send(c.textContent));
 </script></body></html>
